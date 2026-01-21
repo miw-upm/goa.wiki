@@ -17,11 +17,12 @@
 > **GitHub: ???**   
 > **User on commit: `???`**
 
+* Mejora de `edit-profile` con el `accessLink`
+* LOPD
 El sistema deberá incorporar un módulo de cumplimiento RGPD/LOPD que permita registrar y evidenciar el consentimiento del cliente para el tratamiento de datos, así como gestionar solicitudes de acceso, rectificación, cancelación/supresión y oposición (ARCO), incluyendo el registro de fecha, motivo y estado de cada solicitud.
-**Extras típicos**
-* Plantilla de cláusulas informativas y consentimientos.
-* Registro de “base legal” del tratamiento por tipo de dato.
-* Exportación de datos del cliente (derecho de portabilidad).
+  * Plantilla de cláusulas informativas y consentimientos.
+  * Registro de “base legal” del tratamiento por tipo de dato.
+  * Exportación de datos del cliente (derecho de portabilidad).
 
 ```kotlin
 class Lopd {
