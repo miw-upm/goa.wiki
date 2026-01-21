@@ -45,20 +45,20 @@ class Lopd {
 > **Autor:** ???  
 > **GitHub:** ???  
 > **User on commit:** `???`  
-> **Microservicio: ⚙️ goa-engagement**  
+> **Microservicio:** ⚙️ `goa-engagement`
 
 ### Objetivo
-Gestionar la **aceptación de la hoja de encargo** por parte del usuario mediante un **enlace seguro (`accessLink`)**, dejando evidencia de la aceptación y su fecha de firma.
+Gestionar la **aceptación de la hoja de encargo** por parte del cliente, accesible **sin login** mediante **`accessLink`**, dejando evidencia de la aceptación y permitiendo **firma electrónica** (simple y opcionalmente avanzada).
 
 ### Alcance
-- Acceso del usuario mediante **link con token**
-- Validación del **usuario**, **token** y **hoja de encargo**
-- Registro de la **fecha de aceptación**
-- Asociación de la aceptación al usuario correspondiente
-- Proceso sin necesidad de autenticación previa
+- Acceso público controlado mediante **`accessLink`** (token + caducidad)
+- Validación de **usuario**, **token** y **hoja de encargo**
+- Aceptación explícita del encargo y registro de **`signatureDate`**
+- Evidencia mínima de firma (fecha, IP, user-agent, método)
+- Opción de **firma avanzada** mediante proveedor externo (OTP/certificado), configurable
+- Actualización del estado del engagement (p.ej. `SENT` → `ACCEPTED/SIGNED`)
 
 ### Endpoint de aceptación
-
 ```text
 /customer/accept-engagement/{mobile}/{token}/{id}
 ```
@@ -66,35 +66,22 @@ Gestionar la **aceptación de la hoja de encargo** por parte del usuario mediant
 ### Modelo
 ```kotlin
 class EngagementAcceptance {
+  id: UUID
+  engagementId: UUID
   signatureDate: LocalDateTime
   user: UserDto
   accessLink: AccessLinkDto
+  method: String                 // simple | advanced
+  evidence: SignatureEvidenceDto?
+}
+
+class SignatureEvidenceDto {
+  ipAddress: String
+  userAgent: String
+  verificationMethod: String     // click-to-sign | otp | certificate
 }
 ```
-## 🧾 `story: Income Management` `1️⃣`
 
-> **Autor:** ???  
-> **GitHub:** ???  
-> **User on commit:** `???`  
-> **Microservicio: ⚙️ `goa-billing`**  
-
-### Objetivo
-Gestionar los **ingresos asociados a una hoja de encargo**, permitiendo su registro y trazabilidad dentro del sistema de facturación.
-
-### Alcance
-- Registro de ingresos
-- Asociación del ingreso a un **engagement**
-- Consulta y seguimiento de ingresos por fecha y encargo
-
-### Modelo
-```kotlin
-class Income {
-  id: UUID
-  date: LocalDateTime
-  amount: BigDecimal
-  engagement: EngagementDto
-}
-```
 
 ## 🧾 `story: Expense Management` `1️⃣`
 
