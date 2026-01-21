@@ -5,7 +5,7 @@
 
 # Curso 2025-26. Enunciado de prácticas
 
-## 🧾 `story: LOPD–RGPD` `2️⃣`
+## 🧾 `story & TFM: LOPD–RGPD` `2️⃣`
 
 > **Autor:** ???  
 > **GitHub:** ???  
