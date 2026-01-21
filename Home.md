@@ -12,7 +12,7 @@
 
 - [X] Crear las arquitecturas de los proyectos & Core.
 
-## `story: LOPD-RGPD`
+## `story: LOPD-RGPD` `2️⃣`
 > **Autor: ???**  
 > **GitHub: ???**   
 > **User on commit: `???`**
@@ -22,3 +22,12 @@ El sistema deberá incorporar un módulo de cumplimiento RGPD/LOPD que permita r
 * Plantilla de cláusulas informativas y consentimientos.
 * Registro de “base legal” del tratamiento por tipo de dato.
 * Exportación de datos del cliente (derecho de portabilidad).
+
+```kotlin
+class Lopd {
+  id: UUID
+  signatureDate: LocalDateTime
+  offers: Boolean
+  accessLink: AccessLink
+}
+```
