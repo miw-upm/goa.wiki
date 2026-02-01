@@ -166,7 +166,7 @@ class TechnicalSupport {
   createdAt: LocalDateTime
 }
 ```
-## 🧾 `story: Document Management` `2️⃣`
+## 🎓🧾 `story: Document Management` `2️⃣`
 
 > **Autor:** ???  
 > **GitHub:** ???  
